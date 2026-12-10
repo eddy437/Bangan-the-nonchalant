@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>bangan khan, ek minute</title>
+<meta property="og:title" content="bangan khan, ek minute">
+<meta property="og:description" content="issue no. 1. a very serious publication about one girl.">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0c0c;--paper:#ecece6;--pink:#ff2e88;--head:"Archivo Black","Arial Black",Impact,sans-serif;--type:"Courier Prime","Courier New",monospace}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#000;display:flex;justify-content:center;font-family:var(--type);font-size:16px;line-height:1.5}
+main{width:100%;max-width:430px;height:100%;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:max(28px,env(safe-area-inset-top)) 26px max(28px,env(safe-area-inset-bottom));text-align:left;overflow:hidden}
+.screen::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.screen>*{position:relative}
+.screen.on{display:flex;animation:cut .35s steps(4) both}
+@keyframes cut{from{opacity:0}to{opacity:1}}
+.dark{--bg:var(--ink);--fg:var(--paper);background:var(--bg);color:var(--fg)}
+.light{--bg:var(--paper);--fg:var(--ink);background:var(--bg);color:var(--fg)}
+.hot{--bg:var(--pink);--fg:var(--ink);background:var(--bg);color:var(--fg)}
+h1,h2{font-family:var(--head);font-weight:400;text-transform:lowercase;letter-spacing:-.03em;line-height:.92}
+h1{font-size:clamp(3.6rem,19vw,5.6rem)}
+h2{font-size:clamp(2.2rem,10vw,3.1rem)}
+.small{font-size:14px;opacity:.75}
+button,.btn{font:700 16px/1 var(--type);background:var(--fg);color:var(--bg);border:2px solid var(--fg);border-radius:0;padding:14px 22px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-block}
+button.pk,.btn.pk{background:var(--pink);color:var(--ink);border-color:var(--pink)}
+button.out{background:transparent;color:var(--fg)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.sticker{background:var(--pink);color:var(--ink);font-weight:700;font-size:14px;padding:7px 14px;transform:rotate(-4deg);display:inline-block;clip-path:polygon(0 8%,4% 0,96% 4%,100% 0,98% 92%,100% 100%,3% 96%,0 100%)}
+.moon{position:absolute!important;right:-70px;top:-60px;width:260px;height:260px;border-radius:50%;background-image:radial-gradient(circle,var(--paper) 1.3px,transparent 1.8px);background-size:9px 9px;opacity:.55}
+
+.photo{position:relative;width:100px;aspect-ratio:3/4;flex:none;border:6px solid #fafaf5;border-bottom-width:22px;outline:1.5px solid rgba(12,12,12,.7);background:repeating-linear-gradient(45deg,#2a2a2a 0 6px,#1e1e1e 6px 12px);display:flex;align-items:center;justify-content:center;transform:rotate(var(--r,3deg))}
+.photo::before{content:"";position:absolute;top:-17px;left:50%;width:46px;height:16px;margin-left:-23px;background:var(--pink);opacity:.92;transform:rotate(-3deg);z-index:2}
+.photo::after{content:attr(data-label);font-size:11px;line-height:1.2;text-align:center;color:#8d8d8d;padding:4px}
+.photo.filled::after{content:none}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.photo.sq{box-sizing:content-box;aspect-ratio:1/1}
+.screen>.pabs{position:absolute}
+
+.line{width:100%;height:3px;background:#2b2b2b;overflow:hidden}
+.line i{display:block;height:100%;width:0;background:var(--pink)}
+#boot{animation:fill 2.6s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes fill{to{width:97%}}
+#go{opacity:0;animation:cut .4s 2.8s steps(4) forwards}
+.vrow{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.vinyl{width:150px;height:150px;flex:none;animation:spin 4s linear infinite}
+.vinyl.paused{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track{background:#cfcfc8}
+#prog{width:0}
+.bus{width:108%;margin-left:-4%;animation:arrive 1.6s cubic-bezier(.15,.8,.25,1) both}
+@keyframes arrive{from{transform:translateX(-120%)}to{transform:none}}
+.list{font-size:18px;display:flex;flex-direction:column;gap:2px}
+.list s{text-decoration-color:var(--pink);text-decoration-thickness:4px}
+.stage{position:relative;width:100%;height:130px}
+.stage .dodge{position:absolute;left:0;top:60px;width:120px;transition:transform .18s ease-out}
+.row{display:flex;gap:12px}
+.snd{position:absolute;right:10px;bottom:8px;z-index:10;background:none;border:0;color:#fff;mix-blend-mode:difference;font-size:13px;padding:8px;min-height:0}
+@media (max-height:700px){h1{font-size:clamp(3rem,16vw,4.6rem)}h2{font-size:clamp(1.9rem,9vw,2.6rem)}.vinyl{width:120px;height:120px}.screen{gap:12px}}
+@media (prefers-reduced-motion:reduce){.vinyl,.bus,#boot,.screen.on{animation:none}#boot{width:97%}#go{animation:none;opacity:1}.dodge{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<audio id="song" preload="auto" loop></audio>
+<button class="snd" id="snd" hidden>pause song</button>
+
+<section class="screen dark on" id="s1" aria-label="Cover">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="photo pabs" data-photo="her" data-label="her photo here" style="--r:5deg;right:24px;top:34px;width:108px"></div>
+  <span class="sticker">limited edition: nonchalant punjabi girl</span>
+  <p class="small">issue no. 1, a very serious publication</p>
+  <h1><span class="her1">bangan</span><br><span class="her2">khan</span></h1>
+  <div class="line" aria-hidden="true"><i id="boot"></i></div>
+  <p class="small">loading your attention… 97%.<br>the last 3% is me being nervous.</p>
+  <button class="pk" id="go">tap to play</button>
+</section>
+
+<section class="screen light" id="s2" aria-label="The song">
+  <p class="small">side a, track 1</p>
+  <div class="vrow">
+    <div class="photo" data-photo="her2" data-label="her photo here" style="--r:-5deg;width:78px"></div>
+    <svg class="vinyl" id="vinyl" viewBox="0 0 200 200" role="img" aria-label="A spinning vinyl record">
+      <circle cx="100" cy="100" r="98" fill="#0c0c0c"/>
+      <g fill="none" stroke="#3a3a3a" stroke-width="1.2"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="68"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="48"/></g>
+      <path d="M40 60 A68 68 0 0 1 100 32" fill="none" stroke="#ecece6" stroke-width="3" opacity=".35"/>
+      <circle cx="100" cy="100" r="32" fill="#ff2e88"/>
+      <circle cx="100" cy="100" r="4" fill="#ecece6"/>
+    </svg>
+    <div class="photo" data-photo="me" data-label="my photo here" style="--r:5deg;width:78px"></div>
+  </div>
+  <h2>there is a light that never goes out</h2>
+  <p class="small">the smiths</p>
+  <div class="line track" aria-hidden="true"><i id="prog"></i></div>
+  <p>this is our song now.<br>(pending your approval)</p>
+  <div class="row"><button class="out" id="pp">pause</button><button id="next2">keep going</button></div>
+</section>
+
+<section class="screen light" id="sbus" aria-label="The double decker bus">
+  <svg class="bus" viewBox="0 0 380 210" role="img" aria-label="A double decker bus with her and me on the top deck">
+    <defs>
+      <clipPath id="cHer"><circle cx="125" cy="66" r="19"/></clipPath>
+      <clipPath id="cMe"><circle cx="192" cy="66" r="19"/></clipPath>
+    </defs>
+    <g fill="#0c0c0c" opacity=".14"><circle cx="300" cy="28" r="26"/></g>
+    <rect x="14" y="32" width="352" height="132" rx="18" fill="#0c0c0c"/>
+    <rect x="236" y="14" width="78" height="22" rx="3" fill="#ecece6" stroke="#0c0c0c" stroke-width="3"/>
+    <text x="275" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#0c0c0c" font-family="Courier Prime,monospace">via chai</text>
+    <rect x="30" y="46" width="62" height="40" rx="4" fill="#ecece6"/>
+    <rect x="100" y="46" width="62" height="40" rx="4" fill="#ecece6"/>
+    <rect x="170" y="46" width="62" height="40" rx="4" fill="#ecece6"/>
+    <rect x="240" y="46" width="62" height="40" rx="4" fill="#ecece6"/>
+    <rect x="310" y="46" width="42" height="40" rx="4" fill="#ecece6"/>
+    <rect x="14" y="92" width="352" height="5" fill="#ff2e88"/>
+    <rect x="30" y="106" width="62" height="34" rx="4" fill="#ecece6"/>
+    <rect x="100" y="106" width="62" height="34" rx="4" fill="#ecece6"/>
+    <rect x="170" y="106" width="62" height="34" rx="4" fill="#ecece6"/>
+    <rect x="244" y="104" width="38" height="60" rx="3" fill="#ecece6"/>
+    <rect x="310" y="106" width="42" height="34" rx="4" fill="#ecece6"/>
+    <path d="M118 86 v-10 q-8 0-8-12 q0-14 14-14 q14 0 14 14 q0 12-8 12 v10z" fill="#0c0c0c"/>
+    <circle cx="125" cy="66" r="9" fill="#ecece6" stroke="#0c0c0c" stroke-width="2.5"/>
+    <path d="M115 66 q0-12 10-12 q10 0 10 12 q-4-6-10-6 q-6 0-10 6z" fill="#0c0c0c"/>
+    <circle cx="121" cy="62" r="1.8" fill="#ff2e88"/>
+    <path d="M182 86 v-8 q0-8 10-8 q10 0 10 8 v8z" fill="#0c0c0c"/>
+    <circle cx="192" cy="64" r="9" fill="#ecece6" stroke="#0c0c0c" stroke-width="2.5"/>
+    <path d="M182 62 q-2-14 12-14 q12 0 12 8 q-4-3-9-2 q-8-6-15 8z" fill="#0c0c0c"/>
+    <g id="gHer" visibility="hidden">
+      <rect x="100" y="46" width="62" height="40" rx="4" fill="#ecece6"/>
+      <image id="imHer" x="106" y="47" width="38" height="38" clip-path="url(#cHer)" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(1) contrast(1.15)"/>
+      <circle cx="125" cy="66" r="19" fill="none" stroke="#0c0c0c" stroke-width="2.5"/>
+    </g>
+    <g id="gMe" visibility="hidden">
+      <rect x="170" y="46" width="62" height="40" rx="4" fill="#ecece6"/>
+      <image id="imMe" x="173" y="47" width="38" height="38" clip-path="url(#cMe)" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(1) contrast(1.15)"/>
+      <circle cx="192" cy="66" r="19" fill="none" stroke="#0c0c0c" stroke-width="2.5"/>
+    </g>
+    <path d="M158 40 q-5-7 0-10 q5-3 8 2 q3-5 8-2 q5 3 0 10 l-8 8z" fill="#ff2e88" transform="translate(-6,-4) scale(.9)"/>
+    <rect x="8" y="160" width="364" height="9" rx="3" fill="#0c0c0c"/>
+    <circle cx="86" cy="170" r="20" fill="#0c0c0c" stroke="#ecece6" stroke-width="4"/><circle cx="86" cy="170" r="6" fill="#ecece6"/>
+    <circle cx="296" cy="170" r="20" fill="#0c0c0c" stroke="#ecece6" stroke-width="4"/><circle cx="296" cy="170" r="6" fill="#ecece6"/>
+    <circle cx="362" cy="148" r="6" fill="#ff2e88"/>
+    <line x1="0" y1="194" x2="380" y2="194" stroke="#0c0c0c" stroke-width="3" stroke-dasharray="22 14"/>
+  </svg>
+  <span class="sticker">top deck, front seat</span>
+  <h2><span class="her">bangan khan</span> and bhoundo frog.</h2>
+  <p>i'm the one with the quiff.<br>you'll know me.</p>
+  <p class="small">mind the double decker. the smiths did warn us.</p>
+  <button id="nextBus">chalo</button>
+</section>
+
+<section class="screen dark" id="s3" aria-label="The confession">
+  <div class="photo pabs" data-photo="her" data-label="her photo here" style="--r:6deg;right:24px;top:34px;width:96px"></div>
+  <p class="small">breaking news</p>
+  <h2><span class="herf">bangan</span>, is my fav sabzi since you got my attention.</h2>
+  <div class="list" aria-label="Other sabzis, demoted">
+    <span><s>aloo</s> demoted.</span>
+    <span><s>karela</s> never in the race.</span>
+    <span><s>tinda</s> who.</span>
+  </div>
+  <button id="next3">can't help it anymore</button>
+</section>
+
+<section class="screen light" id="s4" aria-label="The question">
+  <p class="small">no pressure. okay, a little pressure.</p>
+  <h2>chai ya coffee?</h2>
+  <div class="row"><button id="chai">chai</button><button class="pk" id="coffee">coffee</button></div>
+  <div class="stage"><button class="out dodge" id="nahi">nahi</button></div>
+  <p class="small" id="hint">(go on, try tapping nahi)</p>
+</section>
+
+<section class="screen hot" id="s5" aria-label="Finish">
+  <div class="photo sq" data-photo="us" data-label="our photo here" style="--r:-3deg;width:130px"></div>
+  <h2>done. good choice.</h2>
+  <p>now reply "alright" on insta<br>and we'll sort the rest.</p>
+  <a class="btn" id="dm" href="#" rel="noopener">reply "alright" on insta</a>
+  <p class="small">or ignore this. i'll survive.<br>(dramatically)</p>
+</section>
+
+</main>
+<script>
+const CONFIG = {
+  herName: "bangan khan",
+  igUsername: "eddictive_4eva",
+  song: "song.mp3",
+  photos: {
+    her: "images/her.jpg",
+    her2: "images/her2.jpg",
+    me: "images/me.jpg",
+    us: "images/us.jpg"
+  }
+};
+
+const $ = id => document.getElementById(id);
+const show = id => {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
+  $(id).classList.add("on");
+};
+const loadPhoto = (key, onOk) => {
+  const im = new Image();
+  im.onload = () => onOk(im);
+  im.src = CONFIG.photos[key];
+};
+
+const [first, ...rest] = CONFIG.herName.split(" ");
+document.querySelector(".her1").textContent = first;
+document.querySelector(".her2").textContent = rest.join(" ");
+document.querySelectorAll(".her").forEach(el => { el.textContent = CONFIG.herName; });
+document.querySelectorAll(".herf").forEach(el => { el.textContent = first; });
+const igHandle = CONFIG.igUsername.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[@\/]/g, "");
+$("dm").href = "https://ig.me/m/" + encodeURIComponent(igHandle);
+
+document.querySelectorAll(".photo[data-photo]").forEach(el => {
+  loadPhoto(el.dataset.photo, im => { im.alt = ""; el.appendChild(im); el.classList.add("filled"); });
+});
+[["her", "imHer", "gHer"], ["me", "imMe", "gMe"]].forEach(([key, imgId, groupId]) => {
+  loadPhoto(key, () => {
+    $(imgId).setAttribute("href", CONFIG.photos[key]);
+    $(groupId).setAttribute("visibility", "visible");
+  });
+});
+
+const song = $("song");
+song.src = CONFIG.song;
+song.addEventListener("error", () => console.warn("song.mp3 not found next to index.html"));
+song.addEventListener("play", () => {
+  $("vinyl").classList.remove("paused");
+  $("pp").textContent = "pause";
+  $("snd").textContent = "pause song";
+});
+song.addEventListener("pause", () => {
+  $("vinyl").classList.add("paused");
+  $("pp").textContent = "play";
+  $("snd").textContent = "play song";
+});
+song.addEventListener("timeupdate", () => {
+  if (song.duration) $("prog").style.width = (song.currentTime / song.duration * 100) + "%";
+});
+const toggleSong = () => { song.paused ? song.play().catch(() => {}) : song.pause(); };
+$("pp").addEventListener("click", toggleSong);
+$("snd").addEventListener("click", toggleSong);
+
+$("go").addEventListener("click", () => {
+  song.play().catch(() => {});
+  $("snd").hidden = false;
+  show("s2");
+});
+
+$("next2").addEventListener("click", () => show("sbus"));
+$("nextBus").addEventListener("click", () => show("s3"));
+$("next3").addEventListener("click", () => show("s4"));
+
+const done = () => show("s5");
+$("chai").addEventListener("click", done);
+$("coffee").addEventListener("click", done);
+
+const nahi = $("nahi");
+let dodges = 0;
+const lines = ["too slow", "nope", "nice try", "you sure about that?", "last chance"];
+const dodge = e => {
+  if (dodges >= 5) return;
+  e.preventDefault();
+  dodges++;
+  const x = Math.random() * 130;
+  const y = (Math.random() * 2 - 1) * 45;
+  nahi.style.transform = "translate(" + x + "px," + y + "px)";
+  $("hint").textContent = lines[dodges - 1];
+  if (dodges === 5) {
+    nahi.textContent = "fine, you win";
+    nahi.style.transform = "none";
+    nahi.style.width = "auto";
+    $("hint").textContent = "okay okay. pick one.";
+  }
+};
+nahi.addEventListener("pointerenter", dodge);
+nahi.addEventListener("touchstart", dodge, { passive: false });
+nahi.addEventListener("click", () => { if (dodges >= 5) done(); else dodge(new Event("click", { cancelable: true })); });
+</script>
+</body>
+</html>
